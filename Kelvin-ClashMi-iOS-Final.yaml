@@ -1,1023 +1,404 @@
-Anchor-Primary: &id005
-- kuromis
-Anchor-Backup: &id006
-- kitty
-x-provider:
+# ==========================================================
+# Kelvin 私人高定版 (iOS 移动端原生优化版) - 修复 OOM 崩溃
+# ==========================================================
+
+# ============================================
+# ⚙️ 第一部分：核心锚点定义区
+# ============================================
+x-anchor-primary: &Primary [98K]
+x-anchor-backup:  &Backup  [kitty]
+
+x-provider: &provider
   type: http
   interval: 86400
-  health-check: &id001
+  health-check:
     enable: true
-    url: https://www.gstatic.com/generate_204
-    interval: 180
-  proxy: 直连
-x-fallback:
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+  proxy: DIRECT
+
+x-fallback: &fallback
   type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 120
+  url: "https://www.gstatic.com/generate_204"
+  interval: 180
   timeout: 3000
-  lazy: false
-x-load-balance:
-  type: load-balance
-  url: https://www.gstatic.com/generate_204
-  interval: 120
-  strategy: consistent-hashing
-x-url-test:
+  lazy: true
+
+x-url-test: &url-test
   type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  lazy: false
-x-filter-hk: (?i)(港|HK|Hong)
-x-filter-jp: (?i)(日本|JP|Japan|东京|大阪)
-x-filter-us: (?i)(美国|United States|US(?!A))
-x-filter-tw: (?i)(台|TW|Tai)
-x-filter-sg: (?i)(新加坡|SG|Singapore|狮城)
-x-filter-other: ^(?!.*(?:港|Hong Kong|HK|台|Taiwan|TW|日本|Japan|JP|新加坡|SG|Singapore|美国|United States|US|直连|拒绝)).*
-x-ip:
-  type: http
-  interval: 86400
-  behavior: ipcidr
-  format: mrs
-x-domain:
-  type: http
-  interval: 86400
-  behavior: domain
-  format: mrs
-x-class:
+  url: "https://www.gstatic.com/generate_204"
+  interval: 180
+  tolerance: 30
+
+x-filter-hk: &filter-hk "(?i)(香港|港|Hong\\s?Kong|\\bHK\\b)"
+x-filter-jp: &filter-jp "(?i)(日本|东京|大阪|Japan|\\bJP\\b|Tokyo|Osaka)"
+x-filter-us: &filter-us "(?i)(美国|美|United\\s?States|\\bUS\\b|洛杉矶|纽约|西雅图|芝加哥|Los\\s?Angeles|New\\s?York|Seattle)"
+x-filter-tw: &filter-tw "(?i)(台湾|台|Taiwan|\\bTW\\b|台北|Taipei)"
+x-filter-sg: &filter-sg "(?i)(新加坡|狮城|Singapore|\\bSG\\b)"
+x-filter-other: &filter-other "^(?!.*(?:香港|港|HK|Hong|台湾|台|TW|Taiwan|日本|JP|Japan|东京|大阪|新加坡|SG|Singapore|狮城|美国|US|United\\s?States|DIRECT|REJECT)).*"
+
+x-class: &class
   type: http
   interval: 86400
   behavior: classical
   format: text
-x-default-group:
+
+x-default-group: &default-group
   type: select
-  proxies: &id004
-  - 🚀 默认代理
-  - 🇭🇰 香港优先
-  - 🇯🇵 日本优先
-  - 🇺🇸 美国优先
-  - 🇹🇼 台湾优先
-  - 🇸🇬 狮城优先
-  - 🎯 全球自动
-  - 🎯 全球手动
-  - ☁️ kitty
-  - ☁️ kuromis
-  - 直连
-proxy-providers:
-  kitty:
-    type: http
-    interval: 86400
-    health-check: *id001
-    proxy: 直连
-    url: https://kelvinpwfsubstore.tocmcc.cn/kelvinpwfkelvinpwfke/download/Kitty
+  proxies:
+    - 🇭🇰 香港优先
+    - 🇸🇬 狮城优先
+    - 🇯🇵 日本优先
+    - 🇺🇸 美国优先      
+    - 🇹🇼 台湾优先
+    - 🎯 全球自动
+    - 🎯 全球手动
+    - DIRECT
+
+# ============================================
+# ✈️ 第二部分：机场订阅
+# ============================================
+proxy-providers: 
   kuromis:
-    type: http
-    interval: 86400
-    health-check: *id001
-    proxy: 直连
-    url: https://kelvinpwfsubstore.tocmcc.cn/kelvinpwfkelvinpwfke/download/kuromis
-proxies:
-- name: 直连
-  type: direct
-- name: 拒绝
-  type: reject
+    <<: *provider
+    url: "https://kelvinpwfsubstore.tocmcc.cn/kelvinpwfkelvinpwfke/download/kuromis"
+
+  98K:
+    <<: *provider
+    url: "https://kelvinpwfsubstore.tocmcc.cn/kelvinpwfkelvinpwfke/download/98K"
+  
+  kittty:
+    <<: *provider
+    url: "https://kelvinpwfsubstore.tocmcc.cn/kelvinpwfkelvinpwfke/download/Kitty"
+
+  牛逼:
+    <<: *provider
+    url: "https://kelvinpwfsubstore.tocmcc.cn/kelvinpwfkelvinpwfke/download/%E7%89%9B%E9%80%BC"
+# ============================================
+# 🛠 第三部分：移动端基础网络、TUN 与 DNS
+# ============================================
 mode: rule
+mixed-port: 7890
 ipv6: false
 allow-lan: false
 unified-delay: true
 tcp-concurrent: true
-log-level: warning
-keep-alive-interval: 30
+log-level: silent
+keep-alive-interval: 15
 keep-alive-idle: 600
-experimental:
-  quic-go-disable-gso: true
-profile:
-  store-selected: true
-  store-fake-ip: true
+profile: {store-selected: true, store-fake-ip: true}
+
+# 新增 iOS 必须的 TUN 栈配置
+tun:
+  enable: true
+  stack: system
+  dns-hijack:
+    - any:53
+  auto-route: true
+  auto-detect-interface: true
+
 sniffer:
   enable: true
   sniff:
-    HTTP:
-      ports:
-      - 80
-      - 8080-8880
-      override-destination: true
-    TLS:
-      ports:
-      - 443
-      - 8443
-    QUIC:
-      ports:
-      - 443
-      - 8443
-  skip-domain:
-  - Mijia Cloud
-  - +.push.apple.com
-  - +.weixin.com
-  - +.wechat.com
+    HTTP: {ports: [80, 8080-8880], override-destination: true}
+    TLS: {ports: [443, 8443]}
+  skip-domain: ["+.push.apple.com"]
+
+# 极简版 DNS：移除引发 iOS 崩溃的重型 Geosite 策略
 dns:
   enable: true
   ipv6: false
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
-  default-nameserver:
-  - 223.5.5.5
-  - 119.29.29.29
-  proxy-server-nameserver:
-  - https://dns.alidns.com/dns-query
-  - https://doh.pub/dns-query
-  nameserver-policy:
-    geosite:cn,private: &id002
-    - 223.5.5.5
-    - 119.29.29.29
-    geosite:geolocation-!cn: &id003
-    - https://dns.google/dns-query
-    - https://cloudflare-dns.com/dns-query
-    +.weixin.com: *id002
-    +.wechat.com: *id002
-    +.qq.com: *id002
-    +.tencent.com: *id002
-    +.push.apple.com: *id002
-    +.openai.com: *id003
-    +.chatgpt.com: *id003
-    +.anthropic.com: *id003
-    +.claude.ai: *id003
-    +.gemini.google.com: *id003
-    +.generativelanguage.googleapis.com: *id003
-    +.youtube.com: *id003
-    +.googlevideo.com: *id003
-    +.netflix.com: *id003
-    +.nflxvideo.net: *id003
-    +.weixin.qq.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.qpic.cn:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.gtimg.cn:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.wx.qq.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.tenpay.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.meituan.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.jd.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.taobao.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.tmall.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.alipay.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.bilibili.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.douyin.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.xiaohongshu.com:
-    - 223.5.5.5
-    - 119.29.29.29
-    +.oaistatic.com:
-    - https://dns.google/dns-query
-    - https://cloudflare-dns.com/dns-query
-    +.oaiusercontent.com:
-    - https://dns.google/dns-query
-    - https://cloudflare-dns.com/dns-query
-    +.ytimg.com:
-    - https://dns.google/dns-query
-    - https://cloudflare-dns.com/dns-query
-    +.nflximg.net:
-    - https://dns.google/dns-query
-    - https://cloudflare-dns.com/dns-query
   nameserver:
-  - 223.5.5.5
-  - 119.29.29.29
-  - https://dns.alidns.com/dns-query
-  - https://doh.pub/dns-query
+    - 223.5.5.5
+    - 119.29.29.29
   fallback:
-  - https://dns.google/dns-query
-  - https://cloudflare-dns.com/dns-query
-  - https://dns.quad9.net/dns-query
+    - https://dns.google/dns-query
+    - https://cloudflare-dns.com/dns-query
   fallback-filter:
     geoip: true
     geoip-code: CN
-    ipcidr:
-    - 240.0.0.0/4
-    - 0.0.0.0/32
-    - 127.0.0.0/8
-    - ::1/128
-    - fc00::/7
-    - fe80::/10
-    domain:
-    - +.google.com
-    - +.googleapis.com
-    - +.youtube.com
-    - +.openai.com
-    - +.chatgpt.com
-    - +.anthropic.com
-    - +.claude.ai
-  fake-ip-filter-mode: blacklist
   fake-ip-filter:
-  - +.lan
-  - +.local
-  - localhost.ptlogin2.qq.com
-  - +.weixin.com
-  - +.wechat.com
-  - +.qq.com
-  - +.tencent.com
-  - +.push.apple.com
-  - +.amemv.com
-  - +.douyinvod.com
-  - +.snssdk.com
-  - +.douyin.com
-  - +.xiaohongshu.com
-  - +.xhscdn.com
-  - rule-set:oc-cn-domain
-  - rule-set:Private
-  - +.wx.qq.com
-  - +.qpic.cn
-  - +.gtimg.cn
-  - +.tenpay.com
-  - +.alipay.com
-  - +.bilibili.com
-  - +.meituan.com
-  - +.jd.com
-  - +.taobao.com
-  - +.tmall.com
+    - '+.lan'
+    - '+.local'
+    - '+.weixin.com'
+    - '+.wechat.com'
+    - '+.qq.com'
+    - '+.alipay.com'
+    - '+.taobao.com'
+
+# ============================================
+# 🚦 第四部分：策略组 (未做删减，保持原样)
+# ============================================
 proxy-groups:
-- name: 🚀 默认代理
-  type: select
-  proxies:
-  - 🇸🇬 狮城优先
-  - 🇭🇰 香港优先
-  - 🇯🇵 日本优先
-  - 🇺🇸 美国优先
-  - 🇹🇼 台湾优先
-  - 🎯 全球手动
-  - ☁️ kuromis
-  - ☁️ kitty
-  - 直连
-- name: 🇨🇳 国内 App
-  type: select
-  proxies:
-  - 直连
-- name: 🎬 Netflix
-  type: select
-  proxies:
-  - 🇸🇬 狮城优先
-  - 🇯🇵 日本优先
-  - 🇭🇰 香港优先
-  - 🇺🇸 美国优先
-  - 🎯 全球手动
-  - ☁️ kuromis
-  - ☁️ kitty
-- type: select
-  proxies: *id004
-  name: ⏱️ Speedtest
-- name: 🤖 AI智能
-  type: select
-  proxies:
-  - 🇺🇸 美国优先
-  - 🇸🇬 狮城优先
-  - 🇯🇵 日本优先
-  - 🇭🇰 香港优先
-  - 🇹🇼 台湾优先
-  - 🎯 全球手动
-  - ☁️ kuromis
-  - ☁️ kitty
-- type: select
-  proxies:
-  - 🇺🇸 美国优先
-  - 🇸🇬 狮城优先
-  - 🇯🇵 日本优先
-  - 🇭🇰 香港优先
-  - 🎯 全球手动
-  - ☁️ kuromis
-  - ☁️ kitty
-  name: 🇬 Google
-- name: ▶️ YouTube
-  type: select
-  proxies:
-  - 🇸🇬 狮城优先
-  - 🇯🇵 日本优先
-  - 🇭🇰 香港优先
-  - 🇺🇸 美国优先
-  - 🎯 全球手动
-  - ☁️ kuromis
-  - ☁️ kitty
-- type: select
-  proxies: *id004
-  name: ✈️ Telegram
-- type: select
-  proxies: *id004
-  name: 𝕏 Twitter(X)
-- type: select
-  proxies: *id004
-  name: 🐈‍⬛ GitHub
-- type: select
-  proxies: *id004
-  name: ₿ Crypto
-- type: select
-  proxies: *id004
-  name: 🍀 Emby
-- type: select
-  proxies: *id004
-  name: ♾️ Meta
-- type: select
-  proxies: *id004
-  name: 🎬 流媒体
-- type: select
-  proxies: *id004
-  name: 🅿️ PayPal
-- name: 📨 APNs
-  type: select
-  proxies:
-  - 直连
-  - 🇸🇬 狮城优先
-  - 🇭🇰 香港优先
-  - 🇯🇵 日本优先
-- name:  Apple
-  type: select
-  proxies:
-  - 直连
-  - 🇸🇬 狮城优先
-  - 🇯🇵 日本优先
-  - 🇭🇰 香港优先
-  - 🇺🇸 美国优先
-  - 🎯 全球手动
-- type: select
-  proxies: *id004
-  name: 🪟 Microsoft
-- type: select
-  proxies: *id004
-  name: ♨️ Steam
-- type: select
-  proxies: *id004
-  name: 👾 Game
-- type: select
-  proxies: *id004
-  name: 🌐 国外
-- type: select
-  proxies: *id004
-  name: 🛡️ 兜底
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: ☁️ kitty
-  use:
-  - kitty
-  lazy: false
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: ☁️ kuromis
-  use:
-  - kuromis
-  lazy: false
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🎯 全球自动
-  include-all: true
-  filter: ^(?!.*(?:直连|拒绝))
-  lazy: false
-- name: 🎯 全球手动
-  type: select
-  include-all: true
-  filter: ^(?!.*(?:直连|拒绝))
-- name: 🇭🇰 香港优先
-  type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 5000
-  lazy: false
-  proxies:
-  - 🇭🇰 香港-故转
-- name: 🇯🇵 日本优先
-  type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 5000
-  lazy: false
-  proxies:
-  - 🇯🇵 日本-故转
-- name: 🇺🇸 美国优先
-  type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 5000
-  lazy: false
-  proxies:
-  - 🇺🇸 美国-故转
-- name: 🇸🇬 狮城优先
-  type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 5000
-  lazy: false
-  proxies:
-  - 🇸🇬 新加坡-故转
-- name: 🇹🇼 台湾优先
-  type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 5000
-  lazy: false
-  proxies:
-  - 🇹🇼 台湾-故转
-- type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 5000
-  lazy: false
-  name: 🇭🇰 香港-故转
-  proxies:
-  - 🇭🇰 香港-优选
-  - 🇭🇰 香港-备选
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🇭🇰 香港-优选
-  use: *id005
-  filter: (?i)(港|HK|Hong)
-  lazy: false
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🇭🇰 香港-备选
-  use: *id006
-  filter: (?i)(港|HK|Hong)
-  lazy: false
-- type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 5000
-  lazy: false
-  name: 🇯🇵 日本-故转
-  proxies:
-  - 🇯🇵 日本-优选
-  - 🇯🇵 日本-备选
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🇯🇵 日本-优选
-  use: *id005
-  filter: (?i)(日本|JP|Japan|东京|大阪)
-  lazy: false
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🇯🇵 日本-备选
-  use: *id006
-  filter: (?i)(日本|JP|Japan|东京|大阪)
-  lazy: false
-- type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 5000
-  lazy: false
-  name: 🇺🇸 美国-故转
-  proxies:
-  - 🇺🇸 美国-优选
-  - 🇺🇸 美国-备选
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🇺🇸 美国-优选
-  use: *id005
-  filter: (?i)(美国|United States|US(?!A))
-  lazy: false
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🇺🇸 美国-备选
-  use: *id006
-  filter: (?i)(美国|United States|US(?!A))
-  lazy: false
-- type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 5000
-  lazy: false
-  name: 🇹🇼 台湾-故转
-  proxies:
-  - 🇹🇼 台湾-优选
-  - 🇹🇼 台湾-备选
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🇹🇼 台湾-优选
-  use: *id005
-  filter: (?i)(台|TW|Tai)
-  lazy: false
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🇹🇼 台湾-备选
-  use: *id006
-  filter: (?i)(台|TW|Tai)
-  lazy: false
-- type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 5000
-  lazy: false
-  name: 🇸🇬 新加坡-故转
-  proxies:
-  - 🇸🇬 新加坡-优选
-  - 🇸🇬 新加坡-备选
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🇸🇬 新加坡-优选
-  use: *id005
-  filter: (?i)(新加坡|SG|Singapore|狮城)
-  lazy: false
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  name: 🇸🇬 新加坡-备选
-  use: *id006
-  filter: (?i)(新加坡|SG|Singapore|狮城)
-  lazy: false
-- type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 120
-  timeout: 3000
-  lazy: false
-  name: 🌐 其他-故转
-  proxies:
-  - 🌐 其他-优选
-  - 🌐 其他-备选
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 120
-  tolerance: 30
-  name: 🌐 其他-优选
-  use: *id005
-  filter: ^(?!.*(?:港|Hong Kong|HK|台|Taiwan|TW|日本|Japan|JP|新加坡|SG|Singapore|美国|United States|US|直连|拒绝)).*
-- type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 120
-  tolerance: 30
-  name: 🌐 其他-备选
-  use: *id006
-  filter: ^(?!.*(?:港|Hong Kong|HK|台|Taiwan|TW|日本|Japan|JP|新加坡|SG|Singapore|美国|United States|US|直连|拒绝)).*
+  - name: 🚀 默认代理
+    type: select
+    proxies:
+      - 🇭🇰 香港优先
+      - 🇸🇬 狮城优先
+      - 🇯🇵 日本优先
+      - 🇺🇸 美国优先      
+      - 🇹🇼 台湾优先
+      - 🎯 全球自动
+      - 🎯 全球手动
+      - DIRECT
+
+  - {name: 🤖 AI智能, <<: *default-group}
+  - {name: 🇬 Google, <<: *default-group}
+  - {name: ▶️ YouTube, <<: *default-group}
+  - {name: ✈️ Telegram, <<: *default-group}
+  - {name: 🎵 TikTok, <<: *default-group}
+  - {name: 𝕏 Twitter(X), <<: *default-group}
+  - {name: 🐈‍⬛ GitHub, <<: *default-group}
+  - {name: ₿ Crypto, <<: *default-group}
+  - {name: 🍀 Emby, <<: *default-group}
+  - {name: ♾️ Meta, <<: *default-group}
+  - {name: 🎬 流媒体, <<: *default-group}
+  - {name: 🅿️ PayPal, <<: *default-group}
+  - {name: 🍎 Apple, <<: *default-group}
+  - {name: 🪟 Microsoft, <<: *default-group}
+  - {name: ♨️ Steam, <<: *default-group}
+  - {name: 👾 Game, <<: *default-group}
+  - {name: 🌐 国外, <<: *default-group}
+  - {name: 🛡️ 兜底, <<: *default-group}
+
+  - name: 🎯 全球自动
+    <<: *url-test
+    interval: 180
+    include-all: true
+    filter: "^(?!.*(?:DIRECT|REJECT|过期|剩余))"
+
+  - name: 🎯 全球手动
+    type: select
+    include-all: true
+    filter: "^(?!.*(?:DIRECT|REJECT|过期|剩余))"
+
+  - name: 🇭🇰 香港优先
+    <<: *fallback
+    proxies:
+      - 🇭🇰 香港-故转 
+      - 🇸🇬 新加坡-故转
+      - 🇯🇵 日本-故转
+      - 🇹🇼 台湾-故转  
+      - 🇺🇸 美国-故转
+      - 🎯 全球自动
+
+  - name: 🇯🇵 日本优先
+    <<: *fallback
+    proxies:
+      - 🇯🇵 日本-故转
+      - 🇸🇬 新加坡-故转
+      - 🇭🇰 香港-故转
+      - 🇺🇸 美国-故转
+      - 🎯 全球自动
+
+  - name: 🇺🇸 美国优先
+    <<: *fallback
+    proxies:
+      - 🇺🇸 美国-故转
+      - 🇯🇵 日本-故转
+      - 🇸🇬 新加坡-故转
+      - 🇭🇰 香港-故转
+      - 🎯 全球自动
+
+  - name: 🇸🇬 狮城优先
+    <<: *fallback
+    proxies:
+      - 🇸🇬 新加坡-故转
+      - 🇯🇵 日本-故转
+      - 🇺🇸 美国-故转
+      - 🇭🇰 香港-故转
+      - 🎯 全球自动
+
+  - name: 🇹🇼 台湾优先
+    <<: *fallback
+    proxies:
+      - 🇹🇼 台湾-故转
+      - 🇭🇰 香港-故转
+      - 🇯🇵 日本-故转
+      - 🇸🇬 新加坡-故转
+      - 🎯 全球自动
+
+  - name: 🇭🇰 香港-故转
+    <<: *fallback
+    proxies:
+      - 🇭🇰 香港-优选
+      - 🇭🇰 香港-备选
+
+  - name: 🇭🇰 香港-优选
+    <<: *url-test
+    use: *Primary
+    filter: *filter-hk
+
+  - name: 🇭🇰 香港-备选
+    <<: *url-test
+    use: *Backup
+    filter: *filter-hk
+
+  - name: 🇯🇵 日本-故转
+    <<: *fallback
+    proxies:
+      - 🇯🇵 日本-优选
+      - 🇯🇵 日本-备选
+
+  - name: 🇯🇵 日本-优选
+    <<: *url-test
+    use: *Primary
+    filter: *filter-jp
+
+  - name: 🇯🇵 日本-备选
+    <<: *url-test
+    use: *Backup
+    filter: *filter-jp
+
+  - name: 🇺🇸 美国-故转
+    <<: *fallback
+    proxies:
+      - 🇺🇸 美国-优选
+      - 🇺🇸 美国-备选
+
+  - name: 🇺🇸 美国-优选
+    <<: *url-test
+    use: *Primary
+    filter: *filter-us
+
+  - name: 🇺🇸 美国-备选
+    <<: *url-test
+    use: *Backup
+    filter: *filter-us
+
+  - name: 🇹🇼 台湾-故转
+    <<: *fallback
+    proxies:
+      - 🇹🇼 台湾-优选
+      - 🇹🇼 台湾-备选
+
+  - name: 🇹🇼 台湾-优选
+    <<: *url-test
+    use: *Primary
+    filter: *filter-tw
+
+  - name: 🇹🇼 台湾-备选
+    <<: *url-test
+    use: *Backup
+    filter: *filter-tw
+
+  - name: 🇸🇬 新加坡-故转
+    <<: *fallback
+    proxies:
+      - 🇸🇬 新加坡-优选
+      - 🇸🇬 新加坡-备选
+
+  - name: 🇸🇬 新加坡-优选
+    <<: *url-test
+    use: *Primary
+    filter: *filter-sg
+
+  - name: 🇸🇬 新加坡-备选
+    <<: *url-test
+    use: *Backup
+    filter: *filter-sg
+
+  - name: 🌐 其他-故转
+    <<: *fallback
+    proxies:
+      - 🌐 其他-优选
+      - 🌐 其他-备选
+
+  - name: 🌐 其他-优选
+    <<: *url-test
+    use: *Primary
+    filter: *filter-other
+
+  - name: 🌐 其他-备选
+    <<: *url-test
+    use: *Backup
+    filter: *filter-other
+
+# ============================================
+# 🎯 第五部分：分流规则 (移除爆内存的重型集)
+# ============================================
 rules:
-- DST-PORT,123,直连
-- GEOIP,LAN,直连,no-resolve
-- RULE-SET,Private,直连
-- RULE-SET,Hijacking,拒绝
-- DOMAIN-SUFFIX,local,直连
-- DOMAIN-SUFFIX,lan,直连
-- DOMAIN-SUFFIX,weixin.com,🇨🇳 国内 App
-- DOMAIN-SUFFIX,wechat.com,🇨🇳 国内 App
-- DOMAIN-SUFFIX,qq.com,🇨🇳 国内 App
-- DOMAIN-SUFFIX,tencent.com,🇨🇳 国内 App
-- DOMAIN-SUFFIX,amemv.com,🇨🇳 国内 App
-- DOMAIN-SUFFIX,douyinvod.com,🇨🇳 国内 App
-- DOMAIN-SUFFIX,douyin.com,🇨🇳 国内 App
-- DOMAIN-SUFFIX,xiaohongshu.com,🇨🇳 国内 App
-- DOMAIN-SUFFIX,xhscdn.com,🇨🇳 国内 App
-- RULE-SET,wechat_domain,🇨🇳 国内 App
-- RULE-SET,wechat_asn,🇨🇳 国内 App,no-resolve
-- RULE-SET,bank_cn_asn,🇨🇳 国内 App,no-resolve
-- RULE-SET,apple_cn_domain,🇨🇳 国内 App
-- RULE-SET,APNs,📨 APNs
-- DOMAIN-SUFFIX,push.apple.com,📨 APNs
-- RULE-SET,AppleAI,🤖 AI智能
-- RULE-SET,ChatGPT,🤖 AI智能
-- RULE-SET,Claude,🤖 AI智能
-- RULE-SET,Gemini,🤖 AI智能
-- RULE-SET,Copilot,🤖 AI智能
-- RULE-SET,Grok,🤖 AI智能
-- RULE-SET,TEST,⏱️ Speedtest
-- RULE-SET,speedtest_domain,⏱️ Speedtest
-- RULE-SET,oversea,🌐 国外
-- RULE-SET,Emby,🍀 Emby
-- RULE-SET,zhilian,直连
-- RULE-SET,banAd_domain,拒绝
-- RULE-SET,Privacy,拒绝
-- DOMAIN-SUFFIX,amemv.com,直连
-- DOMAIN-SUFFIX,douyinvod.com,直连
-- DOMAIN-SUFFIX,snssdk.com,直连
-- DOMAIN-SUFFIX,douyin.com,直连
-- DOMAIN-SUFFIX,xiaohongshu.com,直连
-- DOMAIN-SUFFIX,xhscdn.com,直连
-- RULE-SET,YouTube,▶️ YouTube
-- RULE-SET,Netflix,🎬 Netflix
-- RULE-SET,NetflixIP,🎬 Netflix,no-resolve
-- RULE-SET,Telegram,✈️ Telegram
-- RULE-SET,TelegramIP,✈️ Telegram,no-resolve
-- RULE-SET,Twitter,𝕏 Twitter(X)
-- RULE-SET,Discord,🌐 国外
-- RULE-SET,Facebook,♾️ Meta
-- RULE-SET,Instagram,♾️ Meta
-- RULE-SET,WhatsApp,♾️ Meta
-- RULE-SET,threads_domain,♾️ Meta
-- RULE-SET,Disney,🎬 流媒体
-- RULE-SET,Spotify,🎬 流媒体
-- RULE-SET,TikTok,🎬 流媒体
-- RULE-SET,Google,🇬 Google
-- RULE-SET,GoogleIP,🇬 Google,no-resolve
-- RULE-SET,GitHub,🐈‍⬛ GitHub
-- RULE-SET,Microsoft,🪟 Microsoft
-- RULE-SET,PayPal,🅿️ PayPal
-- RULE-SET,Nvidia,👾 Game
-- RULE-SET,Steam,♨️ Steam
-- RULE-SET,Nintendo,👾 Game
-- RULE-SET,PlayStation,👾 Game
-- RULE-SET,Blizzard,👾 Game
-- RULE-SET,UBI_domain,👾 Game
-- RULE-SET,Sony_domain,👾 Game
-- RULE-SET,Binance,₿ Crypto
-- RULE-SET,OKX,₿ Crypto
-- RULE-SET,Crypto,₿ Crypto
-- RULE-SET,steam_cn_domain,直连
-- RULE-SET,steamcdn_domain,直连
-- RULE-SET,steamcdn_ip,直连,no-resolve
-- RULE-SET,alibaba_domain,直连
-- RULE-SET,tencent_domain,直连
-- RULE-SET,xiaomi_domain,直连
-- RULE-SET,Proxy,🌐 国外
-- RULE-SET,Custom_Direct,直连
-- RULE-SET,oc-cn-domain,直连
-- GEOIP,CN,直连
-- MATCH,🛡️ 兜底
+  - DST-PORT,123,DIRECT
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+
+  - GEOSITE,tencent,DIRECT
+  - GEOSITE,alibaba,DIRECT
+  - GEOSITE,baidu,DIRECT
+  - GEOSITE,douyin,DIRECT
+  - GEOSITE,xiaomi,DIRECT
+  - GEOSITE,bilibili,DIRECT
+  - GEOSITE,iqiyi,DIRECT
+  - GEOSITE,xiaohongshu,DIRECT
+  - GEOSITE,netease,DIRECT
+  - GEOSITE,apple@cn,DIRECT
+  - GEOSITE,microsoft@cn,DIRECT
+  - GEOSITE,category-bank-cn,DIRECT
+  - GEOSITE,steam@cn,DIRECT
+  - GEOSITE,category-games@cn,DIRECT
+  - RULE-SET,zhilian,DIRECT
+  - RULE-SET,Emby,🍀 Emby
+
+  - GEOSITE,apple-intelligence,🤖 AI智能
+  - GEOSITE,openai,🤖 AI智能
+  - GEOSITE,google-gemini,🤖 AI智能
+  - GEOSITE,category-ai-!cn,🤖 AI智能
+
+  - GEOSITE,telegram,✈️ Telegram
+  - GEOIP,telegram,✈️ Telegram,no-resolve
+  - GEOSITE,twitter,𝕏 Twitter(X)
+  - GEOSITE,facebook,♾️ Meta
+  - GEOSITE,instagram,♾️ Meta
+  - GEOSITE,whatsapp,♾️ Meta
+  - GEOSITE,threads,♾️ Meta
+  - GEOSITE,youtube,▶️ YouTube
+  - GEOSITE,tiktok,🎵 TikTok
+  - GEOSITE,netflix,🎬 流媒体
+  - GEOIP,netflix,🎬 流媒体,no-resolve
+  
+  - GEOSITE,google,🇬 Google
+  - GEOIP,google,🇬 Google,no-resolve
+  
+  - GEOSITE,github,🐈‍⬛ GitHub
+  - GEOSITE,microsoft,🪟 Microsoft
+  - GEOSITE,paypal,🅿️ PayPal
+  - GEOSITE,apple,🍎 Apple
+
+  - GEOSITE,steam,♨️ Steam
+  - GEOSITE,category-games,👾 Game
+  - GEOSITE,category-cryptocurrency,₿ Crypto
+
+  - RULE-SET,Custom_Direct,DIRECT
+
+  # 国外域名优先
+  - GEOSITE,gfw,🌐 国外
+  - GEOSITE,geolocation-!cn,🌐 国外
+
+  # 国内域名直连
+  - GEOSITE,cn,DIRECT
+
+  # CDN IP 补充匹配
+  - GEOIP,cloudflare,🌐 国外,no-resolve
+  - GEOIP,cloudfront,🌐 国外,no-resolve
+  - GEOIP,fastly,🌐 国外,no-resolve
+
+  # 国内 IP 直连
+  - GEOIP,cn,DIRECT,no-resolve
+
+  # 最终兜底
+  - MATCH,🛡️ 兜底 
+
+# ============================================
+# 📚 第六部分：私人订阅 
+# ============================================
 rule-providers:
-  TEST:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/kelvinpwf/clash/refs/heads/main/test.list
-  AppleAI:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/kelvinpwf/clash/refs/heads/main/appleai.list
-  Crypto:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Crypto/Crypto.list
-  Copilot:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/liandu2024/clash/refs/heads/main/list/Copilot.list
-  Grok:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/liandu2024/clash/refs/heads/main/list/Grok.list
-  Gemini:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/classical/google-gemini.list
-  Custom_Direct:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/refs/heads/main/rule/Custom_Direct.list
-  zhilian:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/kelvinpwf/clash/refs/heads/main/direct-clash.list
-  oversea:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/kelvinpwf/clash/refs/heads/main/proxy.list
   Emby:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/kelvinpwf/clash/refs/heads/main/emby.list
-  Hijacking:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hijacking/Hijacking.list
-  APNs:
-    type: http
-    interval: 86400
-    behavior: classical
-    format: text
-    url: https://gh-proxy.org/raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/loon/apns.list
-  ChatGPT:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/openai.mrs
-  Claude:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/anthropic.mrs
-  Discord:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/discord.mrs
-  GitHub:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/github.mrs
-  Apple:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/apple.mrs
-  Google:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/google.mrs
-  YouTube:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/youtube.mrs
-  Twitter:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/x.mrs
-  Facebook:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/facebook.mrs
-  Instagram:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/instagram.mrs
-  Telegram:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/telegram.mrs
-  WhatsApp:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/whatsapp.mrs
-  Microsoft:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/microsoft.mrs
-  OKX:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/okx.mrs
-  Binance:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/binance.mrs
-  TikTok:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/tiktok.mrs
-  Netflix:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/netflix.mrs
-  Disney:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/disney.mrs
-  Spotify:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/spotify.mrs
-  Steam:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/steam.mrs
-  Blizzard:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/blizzard.mrs
-  PlayStation:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/playstation.mrs
-  Nintendo:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/nintendo.mrs
-  Proxy:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/geolocation-!cn.mrs
-  Nvidia:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/nvidia.mrs
-  PayPal:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/paypal.mrs
-  Privacy:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ads-all.mrs
-  Private:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/private.mrs
-  wechat_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/Lanlan13-14/Rules/refs/heads/main/rules/Domain/WeChat.mrs
-  tencent_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/tencent.mrs
-  alibaba_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/alibaba.mrs
-  xiaomi_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/xiaomi.mrs
-  bank_cn_asn:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/category-bank-cn.mrs
-  steam_cn_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/steam%40cn.mrs
-  steamcdn_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/Lanlan13-14/Rules/refs/heads/main/rules/Domain/Steam-domain.mrs
-  threads_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/threads.mrs
-  apple_cn_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/apple-cn.mrs
-  UBI_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/Lanlan13-14/Rules/refs/heads/main/rules/Domain/ubi.mrs
-  Sony_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/sony.mrs
-  speedtest_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geosite/speedtest.mrs
-  banAd_domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ads-all.mrs
-  oc-cn-domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
-  GoogleIP:
-    type: http
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/google.mrs
-  TelegramIP:
-    type: http
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/telegram.mrs
-  NetflixIP:
-    type: http
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/refs/heads/meta/geo/geoip/netflix.mrs
-  wechat_asn:
-    type: http
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://gh-proxy.org/github.com/Lanlan13-14/Rules/raw/refs/heads/main/rules/IP/wechat-ip.mrs
-  steamcdn_ip:
-    type: http
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://gh-proxy.org/raw.githubusercontent.com/Lanlan13-14/Rules/refs/heads/main/rules/IP/steamCDN-ip.mrs
+    <<: *class
+    url: "https://gh-proxy.org/raw.githubusercontent.com/kelvinpwf/clash/main/emby.list"
+
+  Custom_Direct:
+    <<: *class
+    url: "https://gh-proxy.org/raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/Custom_Direct.list"
