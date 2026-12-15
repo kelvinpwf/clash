@@ -1,0 +1,545 @@
+proxy-groups:
+  - name: "\U0001F680 默认代理"
+    type: fallback
+    proxies:
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+      - DIRECT
+  - name: "\U0001F916 AI智能"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: "\U0001F1EC Google"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: ▶️ YouTube
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: ✈️ Telegram
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: "\U0001F3B5 TikTok"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: "\U0001D54F Twitter(X)"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: "\U0001F408‍⬛ GitHub"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: ₿ Crypto
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: "\U0001F340 Emby"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+      - DIRECT
+  - name: ♾️ Meta
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: "\U0001F3AC 流媒体"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: "\U0001F17F️ PayPal"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: "\U0001F34E Apple"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+      - DIRECT
+  - name: "\U0001FA9F Microsoft"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+      - DIRECT
+  - name: ♨️ Steam
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+      - DIRECT
+  - name: "\U0001F47E Game"
+    type: select
+    proxies:
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+      - DIRECT
+  - name: "\U0001F310 国外"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: "\U0001F6E1️ 兜底"
+    type: select
+    proxies:
+      - "\U0001F680 默认代理"
+      - "\U0001F1ED\U0001F1F0 香港优先"
+      - "\U0001F1F8\U0001F1EC 狮城优先"
+      - "\U0001F1EF\U0001F1F5 日本优先"
+      - "\U0001F1FA\U0001F1F8 美国优先"
+      - "\U0001F1F9\U0001F1FC 台湾优先"
+      - "\U0001F3AF 全球自动"
+      - "\U0001F3AF 全球手动"
+  - name: "\U0001F3AF 全球自动"
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    tolerance: 30
+    interval: 180
+    filter: ^(?!.*(?:DIRECT|REJECT|过期|剩余))
+    use:
+      - A
+      - B
+      - C
+  - name: "\U0001F3AF 全球手动"
+    type: select
+    filter: ^(?!.*(?:DIRECT|REJECT|过期|剩余))
+    use:
+      - A
+      - B
+      - C
+  - name: "\U0001F1ED\U0001F1F0 香港优先"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F1ED\U0001F1F0 香港-故转"
+      - "\U0001F1F8\U0001F1EC 新加坡-故转"
+      - "\U0001F1EF\U0001F1F5 日本-故转"
+      - "\U0001F1F9\U0001F1FC 台湾-故转"
+      - "\U0001F1FA\U0001F1F8 美国-故转"
+      - "\U0001F3AF 全球自动"
+  - name: "\U0001F1EF\U0001F1F5 日本优先"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F1EF\U0001F1F5 日本-故转"
+      - "\U0001F1FA\U0001F1F8 美国-故转"
+      - "\U0001F1F8\U0001F1EC 新加坡-故转"
+      - "\U0001F1ED\U0001F1F0 香港-故转"
+      - "\U0001F3AF 全球自动"
+  - name: "\U0001F1FA\U0001F1F8 美国优先"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F1FA\U0001F1F8 美国-故转"
+      - "\U0001F1EF\U0001F1F5 日本-故转"
+      - "\U0001F1F8\U0001F1EC 新加坡-故转"
+      - "\U0001F1F9\U0001F1FC 台湾-故转"
+      - "\U0001F3AF 全球自动"
+  - name: "\U0001F1F8\U0001F1EC 狮城优先"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F1F8\U0001F1EC 新加坡-故转"
+      - "\U0001F1EF\U0001F1F5 日本-故转"
+      - "\U0001F1FA\U0001F1F8 美国-故转"
+      - "\U0001F1F9\U0001F1FC 台湾-故转"
+      - "\U0001F1ED\U0001F1F0 香港-故转"
+      - "\U0001F3AF 全球自动"
+  - name: "\U0001F1F9\U0001F1FC 台湾优先"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F1F9\U0001F1FC 台湾-故转"
+      - "\U0001F1ED\U0001F1F0 香港-故转"
+      - "\U0001F1EF\U0001F1F5 日本-故转"
+      - "\U0001F1F8\U0001F1EC 新加坡-故转"
+      - "\U0001F3AF 全球自动"
+  - name: "\U0001F1ED\U0001F1F0 香港-故转"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F1ED\U0001F1F0 香港-优选"
+      - "\U0001F1ED\U0001F1F0 香港-备选"
+  - name: "\U0001F1ED\U0001F1F0 香港-优选"
+    type: load-balance
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - A
+    filter: (?i)(香港|港|Hong\s?Kong|\bHK\b)
+  - name: "\U0001F1ED\U0001F1F0 香港-备选"
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - C
+      - B
+    filter: (?i)(香港|港|Hong\s?Kong|\bHK\b)
+  - name: "\U0001F1F8\U0001F1EC 新加坡-故转"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F1F8\U0001F1EC 新加坡-优选"
+      - "\U0001F1F8\U0001F1EC 新加坡-备选"
+  - name: "\U0001F1F8\U0001F1EC 新加坡-优选"
+    type: load-balance
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - A
+    filter: (?i)(新加坡|狮城|Singapore|\bSG\b)
+  - name: "\U0001F1F8\U0001F1EC 新加坡-备选"
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - C
+      - B
+    filter: (?i)(新加坡|狮城|Singapore|\bSG\b)
+  - name: "\U0001F1EF\U0001F1F5 日本-故转"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F1EF\U0001F1F5 日本-优选"
+      - "\U0001F1EF\U0001F1F5 日本-备选"
+  - name: "\U0001F1EF\U0001F1F5 日本-优选"
+    type: load-balance
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - A
+    filter: (?i)(日本|东京|大阪|Japan|\bJP\b|Tokyo|Osaka)
+  - name: "\U0001F1EF\U0001F1F5 日本-备选"
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - C
+      - B
+    filter: (?i)(日本|东京|大阪|Japan|\bJP\b|Tokyo|Osaka)
+  - name: "\U0001F1FA\U0001F1F8 美国-故转"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F1FA\U0001F1F8 美国-优选"
+      - "\U0001F1FA\U0001F1F8 美国-备选"
+  - name: "\U0001F1FA\U0001F1F8 美国-优选"
+    type: load-balance
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - A
+    filter: (?i)(美国|美|United\s?States|\bUS\b|洛杉矶|纽约|西雅图|芝加哥|Los\s?Angeles|New\s?York|Seattle)
+  - name: "\U0001F1FA\U0001F1F8 美国-备选"
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - C
+      - B
+    filter: (?i)(美国|美|United\s?States|\bUS\b|洛杉矶|纽约|西雅图|芝加哥|Los\s?Angeles|New\s?York|Seattle)
+  - name: "\U0001F1F9\U0001F1FC 台湾-故转"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F1F9\U0001F1FC 台湾-优选"
+      - "\U0001F1F9\U0001F1FC 台湾-备选"
+  - name: "\U0001F1F9\U0001F1FC 台湾-优选"
+    type: load-balance
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - A
+    filter: (?i)(台湾|台|Taiwan|\bTW\b|台北|Taipei)
+  - name: "\U0001F1F9\U0001F1FC 台湾-备选"
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - C
+      - B
+    filter: (?i)(台湾|台|Taiwan|\bTW\b|台北|Taipei)
+  - name: "\U0001F310 其他-故转"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    timeout: 3000
+    lazy: true
+    proxies:
+      - "\U0001F310 其他-优选"
+      - "\U0001F310 其他-备选"
+  - name: "\U0001F310 其他-优选"
+    type: load-balance
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - A
+    filter: ^(?!.*(?:香港|港|HK|Hong|台湾|台|TW|Taiwan|日本|JP|Japan|东京|大阪|新加坡|SG|Singapore|狮城|美国|US|United\s?States|DIRECT|REJECT)).*
+  - name: "\U0001F310 其他-备选"
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 30
+    use:
+      - C
+      - B
+    filter: ^(?!.*(?:香港|港|HK|Hong|台湾|台|TW|Taiwan|日本|JP|Japan|东京|大阪|新加坡|SG|Singapore|狮城|美国|US|United\s?States|DIRECT|REJECT)).*
+rules:
+  - DST-PORT,123,DIRECT
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+  - GEOSITE,tencent,DIRECT
+  - GEOSITE,alibaba,DIRECT
+  - GEOSITE,baidu,DIRECT
+  - GEOSITE,douyin,DIRECT
+  - GEOSITE,xiaomi,DIRECT
+  - GEOSITE,bilibili,DIRECT
+  - GEOSITE,iqiyi,DIRECT
+  - GEOSITE,xiaohongshu,DIRECT
+  - GEOSITE,netease,DIRECT
+  - GEOSITE,apple@cn,DIRECT
+  - GEOSITE,microsoft@cn,DIRECT
+  - GEOSITE,category-bank-cn,DIRECT
+  - GEOSITE,steam@cn,DIRECT
+  - GEOSITE,category-games@cn,DIRECT
+  - "RULE-SET,Emby,\U0001F340 Emby"
+  - RULE-SET,Custom_Direct,DIRECT
+  - "GEOSITE,apple-intelligence,\U0001F916 AI智能"
+  - "GEOSITE,openai,\U0001F916 AI智能"
+  - "GEOSITE,google-gemini,\U0001F916 AI智能"
+  - "GEOSITE,category-ai-!cn,\U0001F916 AI智能"
+  - GEOSITE,telegram,✈️ Telegram
+  - GEOIP,telegram,✈️ Telegram,no-resolve
+  - "GEOSITE,twitter,\U0001D54F Twitter(X)"
+  - GEOSITE,facebook,♾️ Meta
+  - GEOSITE,instagram,♾️ Meta
+  - GEOSITE,whatsapp,♾️ Meta
+  - GEOSITE,threads,♾️ Meta
+  - GEOSITE,youtube,▶️ YouTube
+  - "GEOSITE,tiktok,\U0001F3B5 TikTok"
+  - "GEOSITE,netflix,\U0001F3AC 流媒体"
+  - "GEOIP,netflix,\U0001F3AC 流媒体,no-resolve"
+  - "GEOSITE,google,\U0001F1EC Google"
+  - "GEOIP,google,\U0001F1EC Google,no-resolve"
+  - "GEOSITE,github,\U0001F408‍⬛ GitHub"
+  - "GEOSITE,microsoft,\U0001FA9F Microsoft"
+  - "GEOSITE,paypal,\U0001F17F️ PayPal"
+  - "GEOSITE,apple,\U0001F34E Apple"
+  - GEOSITE,steam,♨️ Steam
+  - "GEOSITE,category-games,\U0001F47E Game"
+  - GEOSITE,category-cryptocurrency,₿ Crypto
+  - GEOSITE,cn,DIRECT
+  - "GEOSITE,gfw,\U0001F310 国外"
+  - "GEOSITE,geolocation-!cn,\U0001F310 国外"
+  - GEOIP,cn,DIRECT
+  - "MATCH,\U0001F6E1️ 兜底"
+rule-providers:
+  Emby:
+    type: http
+    interval: 86400
+    behavior: classical
+    format: text
+    url: https://gh-proxy.org/raw.githubusercontent.com/kelvinpwf/clash/main/emby.list
+  Custom_Direct:
+    type: http
+    interval: 86400
+    behavior: classical
+    format: text
+    url: https://gh-proxy.org/raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/Custom_Direct.list
+proxies: []
+proxy-providers:
+  A:
+    type: http
+    url: https://kelvinpwfsubstore.tocmcc.cn/kelvinpwfkelvinpwfke/download/oix
+    interval: 21600
+  B:
+    type: http
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+    proxy: "\U0001F680 默认代理"
+    url: https://kelvinpwfsubstore.tocmcc.cn/kelvinpwfkelvinpwfke/download/teddy
+  C:
+    type: http
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+    proxy: "\U0001F680 默认代理"
+    url: https://kelvinpwfsubstore.tocmcc.cn/kelvinpwfkelvinpwfke/download/%E7%89%9B%E9%80%BC
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+    - system
+  default-nameserver:
+    - system
+  proxy-server-nameserver:
+    - system
