@@ -1,7 +1,8 @@
 /**
  * Sub-Store 节点操作 → 脚本操作。默认保留全部节点，只改名称。
  * name 为前缀，sep 为编号分隔符（默认 -），blkey 用 + 或 | 分隔标签。
- * flag=true 添加旗帜，bl=true 保留非 1 倍倍率，one=true 隐藏单节点地区的序号。
+ * flag=true 添加旗帜，bl=true 按地区和倍率分别编号（香港 4.5x-01）。
+ * 1x 与未标倍率的节点共用编号。one=true 隐藏只有一个节点的组的序号。
  * out=zh 中文（默认），out=en 地区代码，out=quan 英文全称，out=flag 仅用旗帜表示地区。
  * dropTips=true 仅过滤四条客户端升级提示，默认关闭。请放在其他改名操作之前。
  * 远程参数示例  #name=ABC&blkey=%E7%A7%BB%E5%8A%A8%E4%BC%98%E5%8C%96%2BAI&dropTips=true
@@ -30,17 +31,21 @@ async function operator(proxies) {
   // 仅在识别公告时忽略倍率后的“流量”，仍检查同一名称中的其他提示。
   const billedTraffic = new RegExp('(' + multiplier.source + ')\\s*流量', 'gi');
 
-  function labelsOf(raw) {
+  function rateOf(raw) {
+    const match = raw.match(multiplier);
+    if (!match) return '';
+    // 将 4.50X、x4.5 和 4.5倍 归入同一组，1x 与未标倍率的节点一起编号。
+    const value = Number(match[1] || match[2]);
+    return Number.isFinite(value) && value !== 1 ? `${value}x` : '';
+  }
+
+  function labelsOf(raw, rate) {
     const labels = [];
     const lower = raw.toLowerCase();
     for (const [key, label] of keys) {
+      if (key === rate) continue;
       const found = key === 'ai' ? /(?:^|[^a-z])ai(?![a-z])/.test(lower) : lower.includes(key);
       if (found) labels.push(label);
-    }
-    if (keepBl) {
-      const m = raw.match(multiplier);
-      const val = m && (m[1] || m[2]);
-      if (val && Number(val) !== 1) labels.push(`${val}x`);
     }
     return labels;
   }
@@ -102,19 +107,21 @@ async function operator(proxies) {
     return cn ? 'CN' : null;
   }
 
-  // 先记录地区总数和各自的序号。标签不参与编号，输出顺序与输入一致。
+  // 按地区和显示的倍率分别编号。其他标签不参与分组，保留原订阅顺序。
   const counts = new Map();
   const rows = [];
   for (const proxy of proxies) {
     const raw = String(proxy.name || '').trim();
     if (dropTips && tip.test(raw)) continue;
     const code = info.test(raw.replace(billedTraffic, '$1')) ? null : identify(raw);
-    const index = code ? (counts.get(code) || 0) + 1 : 0;
-    if (code) counts.set(code, index);
-    rows.push({ proxy, raw, code, index });
+    const rate = code && keepBl ? rateOf(raw) : '';
+    const group = `${code}:${rate}`;
+    const index = code ? (counts.get(group) || 0) + 1 : 0;
+    if (code) counts.set(group, index);
+    rows.push({ proxy, raw, code, rate, group, index });
   }
 
-  return rows.map(({ proxy, raw, code, index }) => {
+  return rows.map(({ proxy, raw, code, rate, group, index }) => {
     if (!code) {
       proxy.name = `${prefix}${raw}`.trim();
       return proxy;
@@ -126,8 +133,9 @@ async function operator(proxies) {
     if (out === 'quan') title = en;
     if (out === 'flag' || out === 'gq') title = flag;
     if (useFlag && title !== flag) title = `${flag} ${title}`;
-    const number = hideSingle && counts.get(code) === 1 ? '' : sep + String(index).padStart(2, '0');
-    proxy.name = [prefix + title + number, ...labelsOf(raw)].join(' ').replace(/\s+/g, ' ').trim();
+    if (rate) title += ` ${rate}`;
+    const number = hideSingle && counts.get(group) === 1 ? '' : sep + String(index).padStart(2, '0');
+    proxy.name = [prefix + title + number, ...labelsOf(raw, rate)].join(' ').replace(/\s+/g, ' ').trim();
     return proxy;
   });
 
