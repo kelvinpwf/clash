@@ -25,6 +25,11 @@ async function operator(proxies) {
     const key = label.toLowerCase();
     if (key && !keys.has(key)) keys.set(key, label);
   }
+  // 倍率可紧贴中文，例如 3x高倍家宽。排除英文单词、分辨率和小数片段。
+  const multiplier = /(?:^|[^a-z\d.])(?:[x×]\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*[x×倍])(?![a-z\d.])/i;
+  // 仅在识别公告时忽略倍率后的“流量”，仍检查同一名称中的其他提示。
+  const billedTraffic = new RegExp('(' + multiplier.source + ')\\s*流量', 'gi');
+
   function labelsOf(raw) {
     const labels = [];
     const lower = raw.toLowerCase();
@@ -33,7 +38,7 @@ async function operator(proxies) {
       if (found) labels.push(label);
     }
     if (keepBl) {
-      const m = raw.match(/(?:^|[\s[(【|_-])(?:[xX×]\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*[xX×倍])(?:$|[\s\])】|_-])/);
+      const m = raw.match(multiplier);
       const val = m && (m[1] || m[2]);
       if (val && Number(val) !== 1) labels.push(`${val}x`);
     }
@@ -103,7 +108,7 @@ async function operator(proxies) {
   for (const proxy of proxies) {
     const raw = String(proxy.name || '').trim();
     if (dropTips && tip.test(raw)) continue;
-    const code = info.test(raw) ? null : identify(raw);
+    const code = info.test(raw.replace(billedTraffic, '$1')) ? null : identify(raw);
     const index = code ? (counts.get(code) || 0) + 1 : 0;
     if (code) counts.set(code, index);
     rows.push({ proxy, raw, code, index });
